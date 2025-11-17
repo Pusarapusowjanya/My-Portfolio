@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Sowjanya Pusarapu</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+ <header>
+  <nav>
+    <h1 class="logo">Sowjanya Pusarapu</h1>
+    <ul class="nav-links">
+      <li><a href="index.html" class="btn">Home</a></li>
+      <li><a href="about.html" class="btn">About</a></li>
+      <li><a href="skills.html" class="btn">Skills</a></li>
+      <li><a href="projects.html" class="btn">Projects</a></li>
+      <li><a href="contact.html" class="btn">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section class="contact">
+    <div class="contact-card">
+      <h2>Contact Me</h2>
+
+      <form id="contact-form">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <textarea id="message" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+
+      <p id="status-message" style="margin-top:10px; color:green; display:none;">
+        Message sent successfully!
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Sowjanya Pusarapu | All Rights Reserved</p>
+  </footer>
+
+  <!-- EmailJS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <!-- EmailJS Initialization -->
+  <script>
+    emailjs.init("YOUR_PUBLIC_KEY"); // ← Replace this
+  </script>
+
+  <!-- Email Sending Script -->
+  <script>
+    document.getElementById("contact-form").addEventListener("submit", function(event) {
+      event.preventDefault(); // prevent page reload
+
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const message = document.getElementById("message").value;
+
+      emailjs.send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", {  // ← Replace these
+        from_name: name,
+        from_email: email,
+        message: message
+      })
+       .then(() => {
+      alert("Message sent successfully!");
+    })
+      .catch((err) => {
+        alert("Failed to send message. Please try again.");
+        console.error("EmailJS Error:", err);
+      });
+    });
+  </script>
+
+</body>
+</html>
+
